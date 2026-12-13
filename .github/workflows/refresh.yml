@@ -1,0 +1,41 @@
+name: refresh-jp-pool
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Fetch VPN Gate list snapshot (hourly mirror, sha256-verified)
+        run: |
+          curl -fsSL -o /tmp/latest.json https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/latest.json
+          COMMIT=$(python3 -c "import json;print(json.load(open('/tmp/latest.json'))['data_commit'])")
+          SHA=$(python3 -c "import json;print(json.load(open('/tmp/latest.json'))['files']['data/vpngate.csv']['sha256'])")
+          curl -fsSL -o /tmp/vpngate.csv "https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@${COMMIT}/data/vpngate.csv"
+          echo "${SHA}  /tmp/vpngate.csv" | sha256sum -c -
+      - name: Build JP pool
+        run: |
+          git clone https://github.com/erick-hj010/vpngate-auto-sub.git /tmp/vpngate-auto-sub
+          git -C /tmp/vpngate-auto-sub checkout 32099b1dc2ddf9f227c5c6f16af9428885c9b6ba
+          python3 /tmp/vpngate-auto-sub/scripts/build_clash.py --country JP --tcp-only --top-n 30 --csv /tmp/vpngate.csv --out /tmp/pool30.yaml
+          python3 scripts/filter_pool.py /tmp/pool30.yaml jp-pool.yaml
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jp-pool.yaml
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "refresh JP pool $(date -u +%FT%TZ)"
+            git push
+          fi
