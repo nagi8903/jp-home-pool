@@ -166,10 +166,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-02-vpn736504438-12af
+- name: JP-02-vpn579014654-e95a
   type: openvpn
-  server: 126.38.21.133
-  port: 1834
+  server: 114.183.14.132
+  port: 1411
   proto: tcp
   udp: false
   username: vpn
@@ -333,10 +333,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-03-vpn549204742-b8b7
+- name: JP-03-vpn285384220-d368
   type: openvpn
-  server: 223.132.148.35
-  port: 1538
+  server: 221.29.9.12
+  port: 1387
   proto: tcp
   udp: false
   username: vpn
@@ -500,10 +500,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-04-vpn689958394-34e5
+- name: JP-04-vpn372144975-6382
   type: openvpn
-  server: 112.69.175.137
-  port: 1828
+  server: 210.132.182.60
+  port: 1572
   proto: tcp
   udp: false
   username: vpn
@@ -667,10 +667,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-05-vpn719034647-f634
+- name: JP-05-vpn849458002-f641
   type: openvpn
-  server: 124.86.66.112
-  port: 1563
+  server: 113.43.153.27
+  port: 1882
   proto: tcp
   udp: false
   username: vpn
@@ -834,10 +834,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-12-vpn584377130-a4e5
+- name: JP-06-vpn201165799-f2cb
   type: openvpn
-  server: 14.14.148.93
-  port: 1822
+  server: 118.86.56.222
+  port: 1875
   proto: tcp
   udp: false
   username: vpn
@@ -1001,10 +1001,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-13-vpn221983504-443a
+- name: JP-07-vpn812639404-3912
   type: openvpn
-  server: 125.29.103.65
-  port: 1299
+  server: 126.131.137.21
+  port: 1715
   proto: tcp
   udp: false
   username: vpn
@@ -1168,10 +1168,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-14-vpn809753260-64c7
+- name: JP-08-vpn198732322-6139
   type: openvpn
-  server: 124.246.174.153
-  port: 1375
+  server: 153.170.49.78
+  port: 1312
   proto: tcp
   udp: false
   username: vpn
@@ -1335,10 +1335,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-15-vpn311836490-af68
+- name: JP-09-vpn790295240-57b7
   type: openvpn
-  server: 210.167.90.232
-  port: 1679
+  server: 210.165.153.239
+  port: 1286
   proto: tcp
   udp: false
   username: vpn
@@ -1502,10 +1502,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-16-vpn578671283-e29f
+- name: JP-16-vpn188811855-f795
   type: openvpn
-  server: 27.89.23.138
-  port: 1833
+  server: 126.88.122.179
+  port: 1891
   proto: tcp
   udp: false
   username: vpn
@@ -1669,10 +1669,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-17-vpn500578298-a50f
+- name: JP-17-vpn259839631-303d
   type: openvpn
-  server: 118.156.130.103
-  port: 1538
+  server: 147.192.116.48
+  port: 1624
   proto: tcp
   udp: false
   username: vpn
@@ -1836,10 +1836,10 @@ proxies:
     -----END RSA PRIVATE KEY-----
 
     '
-- name: JP-18-vpn556509387-9832
+- name: JP-18-vpn365529984-8a36
   type: openvpn
-  server: 216.153.126.191
-  port: 1412
+  server: 118.156.88.5
+  port: 1704
   proto: tcp
   udp: false
   username: vpn
